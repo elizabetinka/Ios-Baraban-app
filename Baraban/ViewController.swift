@@ -25,16 +25,52 @@ class ViewController: UIViewController {
     var ball:Int = 0
     var purpose:Int = 1
     var current: Int = 0
-    var Questions: [Question] = []
+    var Questions=[Question(word: "прожорлива", len: 10, righIndex: 4),
+         Question(word: "опошлить", len: 8, righIndex: 2),
+         Question(word: "красивее", len: 8, righIndex: 4),
+         Question(word: "торты", len: 5, righIndex: 1),
+         Question(word: "щавель", len: 6, righIndex: 3),
+         Question(word: "балуясь", len: 7, righIndex: 3),
+         Question(word: "мусоропровод", len: 12, righIndex: 10),
+         Question(word: "банты", len: 5, righIndex: 1),
+         Question(word: "цепочка", len: 7, righIndex: 3),
+         Question(word: "еретик", len: 6, righIndex: 4),
+         Question(word: "дешевизна", len: 9, righIndex: 5),
+         Question(word: "шарфы", len: 5, righIndex: 1),
+         Question(word: "бороду", len: 6, righIndex: 1),
+         Question(word: "диспансер", len: 9, righIndex: 7),
+         Question(word: "конусов", len: 7, righIndex: 1),
+         Question(word: "краны", len: 5, righIndex: 2),
+         Question(word: "кремень", len: 7, righIndex: 4),
+         Question(word: "кремня", len: 6, righIndex: 5),
+         Question(word: "местностей", len: 10, righIndex: 1),
+         Question(word: "ногтя", len: 5, righIndex: 1),
+         Question(word: "черпать", len: 7, righIndex: 1),
+         Question(word: "премировать", len: 11, righIndex: 8),
+         Question(word: "почестей", len: 8, righIndex: 1),
+         Question(word: "корысть", len: 7, righIndex: 3),
+         Question(word: "электропровод", len: 13, righIndex: 9),
+         Question(word: "оптовый", len: 7, righIndex: 3),
+         Question(word: "лекторов", len: 8, righIndex: 1),
+         Question(word: "сливовый", len: 8, righIndex: 2),
+         Question(word: "накрениться", len: 11, righIndex: 6),
+         Question(word: "кралась", len: 7, righIndex: 2),
+         Question(word: "балованный", len: 10, righIndex: 3),
+         Question(word: "молящий", len: 7, righIndex: 3),
+         Question(word: "наживший", len: 8, righIndex: 3),
+         Question(word: "нажитый", len: 7, righIndex: 1),
+         Question(word: "согнутый", len: 8, righIndex: 1),
+         Question(word: "добела", len: 6, righIndex: 5),
+         Question(word: "завидно", len: 7, righIndex: 3),
+         Question(word: "ждало", len: 5, righIndex: 2),
+         Question(word: "феномен", len: 7, righIndex: 3),
+         Question(word: "фетиш", len: 5, righIndex: 3)]
+ 
+    
 
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
-        
-        if Questions.isEmpty {
-            loadQuestions()
-        }
-
         if kounter<=purpose{
             Bonus.text = "Баллы: "+"\(ball)"
             CountLabel.text = "\(kounter)"+"/"+"\(purpose)"
@@ -76,38 +112,6 @@ class ViewController: UIViewController {
         }
 
         
-    }
-    
-    func loadQuestions() {
-        guard let path = Bundle.main.path(forResource: "words", ofType: "txt") else {
-            print("Файл не найден")
-            return
-        }
-
-        do {
-            let text = try String(contentsOfFile: path, encoding: .utf8)
-
-            Questions.removeAll()
-
-            for line in text.components(separatedBy: .newlines) {
-                let parts = line.split(separator: ";")
-
-                if parts.count == 2,
-                   let index = Int(parts[1]) {
-
-                    Questions.append(
-                        Question(
-                            word: String(parts[0]),
-                            len: parts[0].count,
-                            righIndex: index
-                        )
-                    )
-                }
-            }
-
-        } catch {
-            print(error)
-        }
     }
 
         

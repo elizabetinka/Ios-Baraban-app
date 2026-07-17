@@ -2,7 +2,7 @@
 //  AppDelegate.swift
 //  Baraban
 //
-//  Created by Елизавета Кравченкова   on 09.07.2026.
+//  Created by Елизавета Кравченкова   on 20.03.2022.
 //
 
 import UIKit
