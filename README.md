@@ -1,6 +1,6 @@
-<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 28px;">
-  <img src="Screenshots/app2.png" width="45" height="50" style="border-radius: 15px; flex-shrink: 0;">
-  <h1 style="margin: 0;">iOS приложение «барАбан»</h1>
+<div align="center" style="margin-bottom: 28px;">
+  <img src="Screenshots/app2.png" width="45" height="50" style="border-radius: 15px; vertical-align: middle; margin-right: 16px;">
+  <h1 style="margin: 0; display: inline-block; vertical-align: middle;">iOS приложение «барАбан»</h1>
 </div>
 
 Приложение для подготовки к заданию на постановку ударения в ЕГЭ по русскому языку
@@ -18,6 +18,14 @@
 ## Demo
 
 ![](Screenshots/demo.gif)
+
+## Данные
+
+Слова и задания взяты из банка ФИПИ. Пополнить или изменить их список можно поменяв содержимое файла:
+
+- words.txt содержит список из слов и индексов для ударной буквы (начиная с 0) (для режима тренировки)
+- good_words.txt содержит список слов с правильно выделенным ударением (для режима ЕГЭ)
+- bad_words.txt содержит список слов с неправильно выделенным ударением(для режима ЕГЭ)
 
 ## Для запуска
 
